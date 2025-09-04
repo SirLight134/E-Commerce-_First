@@ -1,0 +1,21 @@
+.custom-left {
+  padding-left: 250px;
+}
+.custom-right {
+  padding-right: 50px;
+}
+.store-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+
+.store-logo {
+  width: 450px;
+  height: auto;
+  margin: 50px 0;
+}
+
+.welcome-text {
+  font-size: 1.2rem;
+  color: #444;
+}

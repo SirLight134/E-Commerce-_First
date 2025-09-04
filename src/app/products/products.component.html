@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="mb-3">
+    <label for="category" class="form-label">Filter by Category</label>
+    <select
+      id="category"
+      class="form-select"
+      [(ngModel)]="selectedCategory"
+      name="category"
+    >
+      <option *ngFor="let cat of categories" [value]="cat.ID">
+        {{ cat.Name }}
+      </option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="price" class="form-label">Filter by Max Price</label>
+    <input
+      type="number"
+      id="price"
+      [(ngModel)]="maxPrice"
+      class="form-control"
+      placeholder="Enter max price"
+    />
+  </div>
+
+  <div class="row">
+    <div
+      class="col-md-4 mb-4"
+      *ngFor="let product of filteredProducts | slice : 0 : 9"
+    >
+      <app-product-card
+        [product]="product"
+        [categoryName]="getCategoryName(product.CategoryID)"
+        (buyProduct)="buy($event)"
+        (increase)="increaseQuantity($event)"
+        (decrease)="decreaseQuantity($event)"
+      ></app-product-card>
+    </div>
+  </div>
+</div>

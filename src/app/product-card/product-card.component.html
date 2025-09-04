@@ -1,0 +1,103 @@
+<div
+  class="card h-100 text-center mb-6"
+  appProductCard
+  [borderColor]="
+    product.Quantity === 0
+      ? 'red'
+      : product.Quantity === 1 || product.Quantity === 2
+      ? 'orange'
+      : 'green'
+  "
+  [shadow]="'0 15px 10px rgba(0,0,0,0.25)'"
+  [ngClass]="{
+    'bg-warning': product.Quantity === 1
+  }"
+>
+  <img
+    [src]="product.Img"
+    alt="{{ product.Name }}"
+    class="card-img-top"
+    style="height: 150px; object-fit: contain"
+  />
+
+  <div class="card-body">
+    <h2 class="h5">{{ product.Name }}</h2>
+
+    <!-- Price -->
+    <p>
+      <strong>Price:</strong>
+      {{ product.Price | currency : "EGP" : "symbol" : "1.2-2" }}
+    </p>
+
+    <!-- Quantity with controls -->
+    <p>
+      <strong>Quantity:</strong>
+      <button
+        class="btn btn-sm btn-outline-danger me-2"
+        (click)="handleDecrease()"
+        [disabled]="product.Quantity === 0"
+      >
+        -
+      </button>
+
+      {{ product.Quantity }}
+
+      <button
+        class="btn btn-sm btn-outline-primary ms-2"
+        (click)="handleIncrease()"
+      >
+        +
+      </button>
+    </p>
+
+    <!-- Category -->
+    <p><strong>Category:</strong> {{ categoryName }}</p>
+
+    <!-- Purchase Date -->
+    <p *ngIf="product.PurchaseDate">
+      <strong>Purchased On:</strong>
+      {{ product.PurchaseDate | date : "mediumDate" }}
+    </p>
+
+    <!-- Total Price -->
+    <p>
+      <strong>Total Price:</strong>
+      {{
+        product.Price * product.Quantity | currency : "EGP" : "symbol" : "1.2-2"
+      }}
+    </p>
+
+    <!-- Credit Card -->
+    <p *ngIf="product.creditCard">
+      <strong>Credit Card:</strong>
+      {{ product.creditCard | creditCard }}
+    </p>
+
+    <!-- Status -->
+    <p>
+      <strong>Status:</strong>
+      <span
+        [ngClass]="{
+          'text-danger': product.Quantity === 0,
+          'text-warning': product.Quantity === 1 || product.Quantity === 2,
+          'text-success': product.Quantity > 2
+        }"
+      >
+        {{ getQuantityStatus(product) }}
+      </span>
+    </p>
+
+    <!-- Buy Button -->
+    <button
+      class="btn btn-success"
+      (click)="handleBuy()"
+      [disabled]="product.Quantity === 0"
+    >
+      {{ product.Quantity > 0 ? "Buy" : "Out of Stock" }}
+    </button>
+
+    <button class="btn btn-info" (click)="goToDetails(product.ID)">
+      Details
+    </button>
+  </div>
+</div>
